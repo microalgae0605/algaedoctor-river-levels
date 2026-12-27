@@ -12,4 +12,4 @@
 
 ## 시험 기록
 
-2026년 12월 28일 한국 시각 기준 [Linux](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52159457259)와 [Windows](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52159757942)에서 전국·한강·낙동강 조회가 시간 초과로 끝났습니다. 두 환경 모두 금강과 영산강의 개별 조회는 응답했습니다. 한 번의 실행 결과만으로 기관의 접속 정책을 단정할 수 없습니다.
+2026년 12월 28일 한국 시각 기준 [Linux](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52159457259)와 [Windows](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52159757942)에서 전국·한강·낙동강 조회가 시간 초과로 끝났습니다. [macOS](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52160194196)도 같은 결과였습니다. 세 환경 모두 금강과 영산강의 개별 조회는 응답했습니다. 한 번의 실행 결과만으로 기관의 접속 정책을 단정할 수 없습니다.
