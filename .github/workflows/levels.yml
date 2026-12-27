@@ -7,7 +7,14 @@ permissions:
 
 jobs:
   levels:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 3
     steps:
       - name: 실행 중인 커밋의 수집 코드 받기
@@ -16,4 +23,4 @@ jobs:
           git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --quiet --detach FETCH_HEAD
       - name: 홍수알리미 수신 확인
-        run: python3 probe.py
+        run: python3 -X utf8 probe.py
