@@ -1,17 +1,24 @@
-name: 전국 수위 수집
+name: 전국 수위 연결 시험
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 표준 실행기
+        type: choice
+        required: true
+        default: ubuntu-latest
+        options:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+          - macos-15-intel
 
 permissions:
   contents: read
 
 jobs:
   levels:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ inputs.runner }}
     defaults:
       run:
         shell: bash
@@ -22,5 +29,5 @@ jobs:
           git init --quiet
           git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --quiet --detach FETCH_HEAD
-      - name: 홍수알리미 수신 확인
+      - name: 전국 수위와 각 기관 연결 상태 확인
         run: python3 -X utf8 probe.py
