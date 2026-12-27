@@ -2,6 +2,14 @@ name: 전국 수위 연결 시험
 on:
   workflow_dispatch:
     inputs:
+      source:
+        description: 조회 대상
+        type: choice
+        required: true
+        default: safetydata
+        options:
+          - safetydata
+          - river
       runner:
         description: 표준 실행기
         type: choice
@@ -29,5 +37,9 @@ jobs:
           git init --quiet
           git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --quiet --detach FETCH_HEAD
+      - name: 재난안전데이터 API 연결과 과거 샘플 확인
+        if: inputs.source == 'safetydata'
+        run: python3 -I -X utf8 safetydata.py
       - name: 전국 수위와 각 기관 연결 상태 확인
+        if: inputs.source == 'river'
         run: python3 -X utf8 probe.py

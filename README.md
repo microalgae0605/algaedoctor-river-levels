@@ -13,3 +13,7 @@
 ## 시험 기록
 
 2026년 12월 28일 한국 시각 기준 [Linux](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52159457259)와 [Windows](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52159757942)에서 전국·한강·낙동강 조회가 시간 초과로 끝났습니다. [macOS](https://github.com/microalgae0605/algaedoctor-river-levels/actions/runs/52160194196)도 같은 결과였습니다. 세 환경 모두 금강과 영산강의 개별 조회는 응답했습니다. 한 번의 실행 결과만으로 기관의 접속 정책을 단정할 수 없습니다.
+
+## 재난안전데이터 공유플랫폼 연결 확인
+
+수동 실행 시 `safetydata`를 선택하면 [행정안전부 홍수통제소수위10분](https://www.data.go.kr/data/15153508/openapi.do)의 [제공기관](https://www.safetydata.go.kr/disaster-data/view?dataSn=7)에 연결합니다. 서비스키를 보내지 않고 인증이 필요하다는 응답과 과거 공개 샘플을 확인합니다. 이 시험의 성공은 실시간 자료 수신이나 전국 관측소 수를 보장하지 않습니다. 실행 입력에 인증키를 쓰지 마세요. 기존 홍수알리미와 관할별 조회 시험은 `river`를 선택합니다.
