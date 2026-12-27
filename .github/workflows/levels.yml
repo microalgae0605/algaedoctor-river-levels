@@ -1,0 +1,19 @@
+name: 전국 수위 수집
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  levels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 실행 중인 커밋의 수집 코드 받기
+        run: |
+          git init --quiet
+          git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: 홍수알리미 수신 확인
+        run: python3 -I collect.py
