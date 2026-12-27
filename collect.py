@@ -16,7 +16,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def fetch():
     client = build_opener(NoRedirect(),HTTPCookieProcessor(CookieJar()))
-    with client.open(FLOOD+'/waterLevelList.do',timeout=15) as r:
+    with client.open(FLOOD+'/waterLevelList.do',timeout=35) as r:
         page = r.read(140000).decode()
     token = re.search(r'name="_csrf"\s+content="([a-z0-9-]{16,80})"',page,re.I)[1]
     now = datetime.now(KST)-timedelta(minutes=6)

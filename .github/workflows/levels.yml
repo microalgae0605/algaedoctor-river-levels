@@ -16,4 +16,4 @@ jobs:
           git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --quiet --detach FETCH_HEAD
       - name: 홍수알리미 수신 확인
-        run: python3 -I collect.py
+        run: python3 probe.py
